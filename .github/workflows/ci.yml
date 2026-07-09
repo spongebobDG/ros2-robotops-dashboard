@@ -1,0 +1,61 @@
+# =============================================================
+# CI 파이프라인 — push / pull_request 마다 자동 실행
+#   1. lint  : ruff로 문법/스타일 검사
+#   2. test  : 샘플 데이터 생성 후 pytest 실행
+#   3. docker: Docker 이미지 빌드 확인
+# =============================================================
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: 코드 문법 검사 (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: ruff 설치 및 검사
+        run: |
+          pip install ruff
+          ruff check .
+
+  test:
+    name: 단위/통합 테스트 (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 의존성 설치
+        run: pip install -r requirements.txt
+
+      # 모델 없이도 API가 폴백으로 동작하는지 검증하는 것이 목적이므로
+      # 샘플 데이터만 생성하고 학습은 하지 않는다 (학습 검증은 retrain.yml 담당)
+      - name: 샘플 데이터 생성
+        run: python etl/generate_sample_logs.py
+
+      - name: pytest 실행
+        run: pytest -v
+
+  docker:
+    name: Docker 이미지 빌드 확인
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 이미지 빌드
+        run: docker build -t robotops-api:ci .

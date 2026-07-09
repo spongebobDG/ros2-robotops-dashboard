@@ -1,0 +1,32 @@
+[
+  {
+    "robot_id": "robot_01",
+    "connection_status": "connected",
+    "battery_level": 78,
+    "current_mode": "AUTO_NAV",
+    "velocity": 0.45,
+    "lidar_status": "ok",
+    "last_error": null,
+    "risk_level": "NORMAL"
+  },
+  {
+    "robot_id": "robot_02",
+    "connection_status": "connected",
+    "battery_level": 15,
+    "current_mode": "RETURN_TO_DOCK",
+    "velocity": 0.3,
+    "lidar_status": "ok",
+    "last_error": "[WARN] battery level below 20 percent",
+    "risk_level": "WARNING"
+  },
+  {
+    "robot_id": "robot_03",
+    "connection_status": "disconnected",
+    "battery_level": 0,
+    "current_mode": "UNKNOWN",
+    "velocity": 0.0,
+    "lidar_status": "timeout",
+    "last_error": "[ERROR] connection to fleet server lost",
+    "risk_level": "DANGER"
+  }
+]

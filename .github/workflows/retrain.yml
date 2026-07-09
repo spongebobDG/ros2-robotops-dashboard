@@ -1,0 +1,58 @@
+# =============================================================
+# 재학습 파이프라인
+#   - 수동 실행: GitHub Actions 탭에서 workflow_dispatch로 실행
+#   - 자동 실행: data/raw/** 가 변경된 push (새 학습 데이터 추가 시)
+#
+# 흐름: 데이터 준비 → 전처리 → 학습(MLflow 기록) → 산출물 업로드
+# =============================================================
+
+name: Retrain Model
+
+on:
+  workflow_dispatch:        # Actions 탭에서 수동 실행 버튼 제공
+  push:
+    branches: [main]
+    paths:
+      - "data/raw/**"       # 학습 데이터가 바뀌면 자동 재학습
+
+jobs:
+  retrain:
+    name: 모델 재학습
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: 의존성 설치
+        run: pip install -r requirements.txt
+
+      - name: 데이터 준비 (raw가 없으면 샘플 생성)
+        run: |
+          if [ ! -f data/raw/ros2_logs.csv ]; then
+            python etl/generate_sample_logs.py
+          fi
+
+      - name: 전처리
+        run: python etl/preprocess_logs.py
+
+      - name: 모델 학습 (MLflow 실험 기록 포함)
+        run: python training/train_fault_classifier.py
+
+      - name: 상세 평가 리포트 생성
+        run: python training/evaluate.py
+
+      # 학습 산출물을 Actions 아티팩트로 업로드
+      # (실제 운영에서는 모델 저장소(S3, MLflow 서버 등)에 push한다)
+      - name: 모델 아티팩트 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: fault-classifier-${{ github.run_number }}
+          path: |
+            models/fault_classifier.joblib
+            models/model_info.json
+            models/evaluation_report.txt
+          retention-days: 30

@@ -1,0 +1,330 @@
+/* =============================================================
+   RobotOps 관제 대시보드 스타일
+   - 다크 관제센터 테마 (야간 관제실에서 보기 편한 저휘도 배경)
+   - 상태 색상은 색상만으로 의미를 전달하지 않도록 항상 텍스트 라벨과 병기
+   ============================================================= */
+
+:root {
+  /* 표면(배경) 색 — 어두운 관제실 테마 */
+  --bg: #10141a;
+  --surface: #1a2029;
+  --surface-2: #222a36;
+  --border: #2e3947;
+
+  /* 텍스트 토큰 */
+  --ink: #e8edf4;
+  --ink-secondary: #a8b3c2;
+  --ink-muted: #6b7889;
+
+  /* 브랜드/액션 색 */
+  --accent: #4da3ff;
+  --accent-strong: #2f7fd6;
+
+  /* 상태 팔레트 (good / warning / critical) — 상태 전용, 다른 용도로 재사용 금지 */
+  --status-good: #0ca30c;
+  --status-warning: #fab219;
+  --status-critical: #d03b3b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ===== 상단 헤더 ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topbar-title { display: flex; align-items: center; gap: 14px; }
+.logo { font-size: 30px; }
+.topbar h1 { font-size: 19px; font-weight: 700; }
+.subtitle { font-size: 12px; color: var(--ink-muted); }
+
+.topbar-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+/* WebSocket 연결 상태 표시등 */
+.ws-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--ink-muted);
+}
+.ws-dot.connected { background: var(--status-good); }
+.ws-dot.disconnected { background: var(--status-critical); }
+
+/* ===== 레이아웃 ===== */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 900px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+
+/* ===== 패널 공통 ===== */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.panel-header h2 { font-size: 16px; font-weight: 700; }
+.panel-hint { font-size: 11px; color: var(--ink-muted); font-family: Consolas, monospace; }
+.badge-core {
+  font-size: 10px;
+  background: var(--accent-strong);
+  color: #fff;
+  border-radius: 4px;
+  padding: 2px 6px;
+  vertical-align: middle;
+}
+
+.placeholder { color: var(--ink-muted); font-size: 13px; }
+.hidden { display: none; }
+
+/* ===== 로봇 상태 카드 ===== */
+.robot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.robot-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--status-good);
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 13px;
+}
+.robot-card.warning { border-left-color: var(--status-warning); }
+.robot-card.danger { border-left-color: var(--status-critical); }
+
+.robot-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.robot-id { font-weight: 700; font-size: 14px; }
+
+/* 상태 배지: 아이콘 + 텍스트 병기 (색상 단독으로 의미 전달 금지) */
+.risk-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #10141a;
+}
+.risk-badge.normal { background: var(--status-good); color: #fff; }
+.risk-badge.warning { background: var(--status-warning); }
+.risk-badge.danger { background: var(--status-critical); color: #fff; }
+
+.robot-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+  color: var(--ink-secondary);
+}
+.robot-row b { color: var(--ink); font-weight: 600; }
+
+/* 배터리 게이지 */
+.battery-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 8px 0 4px;
+}
+.battery-fill {
+  height: 100%;
+  background: var(--status-good);
+  border-radius: 3px;
+  transition: width 0.5s;
+}
+.battery-fill.warning { background: var(--status-warning); }
+.battery-fill.danger { background: var(--status-critical); }
+
+.robot-error {
+  margin-top: 8px;
+  font-size: 11px;
+  font-family: Consolas, monospace;
+  color: var(--ink-secondary);
+  background: var(--bg);
+  border-radius: 4px;
+  padding: 6px 8px;
+  word-break: break-all;
+}
+
+/* ===== 폼 요소 ===== */
+.form-row { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+textarea, input, select {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--ink);
+  padding: 9px 12px;
+  font-size: 13px;
+  font-family: inherit;
+}
+textarea { font-family: Consolas, monospace; resize: vertical; }
+textarea:focus, input:focus, select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.input-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-primary { background: var(--accent-strong); color: #fff; }
+.btn-primary:hover { background: var(--accent); }
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--ink-secondary);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { color: var(--ink); }
+
+/* ===== 결과 박스 ===== */
+.result-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.result-box.normal { border-left: 4px solid var(--status-good); }
+.result-box.warning { border-left: 4px solid var(--status-warning); }
+.result-box.danger { border-left: 4px solid var(--status-critical); }
+
+.result-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.result-row { color: var(--ink-secondary); padding: 2px 0; }
+.result-row b { color: var(--ink); }
+
+/* confidence 게이지 */
+.confidence-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+.confidence-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+/* ===== MLOps 패널 ===== */
+.mlops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.stat-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-label { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-value { font-size: 20px; font-weight: 700; word-break: break-all; }
+
+.mlops-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 700px) {
+  .mlops-detail { grid-template-columns: 1fr; }
+}
+.mlops-detail h3 { font-size: 13px; color: var(--ink-secondary); margin-bottom: 8px; }
+
+.dist-list { list-style: none; font-size: 13px; }
+.dist-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--border);
+  color: var(--ink-secondary);
+}
+.dist-list li b { color: var(--ink); }
+
+.link-list { list-style: none; font-size: 13px; }
+.link-list li { padding: 4px 0; color: var(--ink-secondary); }
+.link-list a { color: var(--accent); text-decoration: none; }
+.link-list a:hover { text-decoration: underline; }
+
+/* ===== 푸터 ===== */
+.footer {
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 12px;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+}

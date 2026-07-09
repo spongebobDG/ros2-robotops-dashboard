@@ -1,0 +1,30 @@
+{
+  "model_name": "robotops-fault-classifier",
+  "model_type": "TF-IDF + LogisticRegression (sklearn Pipeline)",
+  "version": "20260709.045738",
+  "trained_at": "2026-07-09T04:57:38.420001+00:00",
+  "mlflow_run_id": "fdde0b0505f04de99537222555054bfc",
+  "num_train_samples": 800,
+  "params": {
+    "ngram_range": "(1, 1)",
+    "max_features": 3000,
+    "C": 1.0
+  },
+  "metrics": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0
+  },
+  "labels": [
+    "BATTERY_ERROR",
+    "BUILD_ERROR",
+    "DOCKER_ERROR",
+    "LIDAR_ERROR",
+    "MOTOR_ERROR",
+    "NAVIGATION_ERROR",
+    "NETWORK_ERROR",
+    "NORMAL",
+    "SENSOR_ERROR",
+    "TF_ERROR"
+  ]
+}

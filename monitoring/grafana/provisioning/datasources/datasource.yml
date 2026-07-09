@@ -1,0 +1,16 @@
+# =============================================================
+# Grafana 데이터소스 자동 등록 (프로비저닝)
+# - Grafana 컨테이너가 시작될 때 Prometheus를 자동으로 연결한다.
+# - 수동으로 데이터소스를 추가할 필요가 없다.
+# =============================================================
+
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    uid: prometheus            # 대시보드 JSON에서 이 uid로 참조한다
+    access: proxy
+    url: http://prometheus:9090   # docker compose 네트워크의 서비스명
+    isDefault: true
+    editable: true

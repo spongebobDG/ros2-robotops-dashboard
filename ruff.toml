@@ -1,0 +1,13 @@
+# ruff (파이썬 문법/스타일 검사) 설정 — CI의 lint 단계에서 사용
+line-length = 100
+target-version = "py311"
+
+[lint]
+# 기본 규칙(E4/E7/E9/F) 사용
+
+[lint.per-file-ignores]
+# 테스트/학습 스크립트는 sys.path 설정 후 프로젝트 모듈을 import하므로
+# "import가 파일 최상단에 없다"(E402) 경고를 허용한다
+"tests/*" = ["E402"]
+"training/*" = ["E402"]
+"serving/model_loader.py" = ["E402"]

@@ -1,0 +1,17 @@
+# =============================================================
+# Grafana 대시보드 자동 로딩 (프로비저닝)
+# - /var/lib/grafana/dashboards 폴더의 JSON 파일을 자동으로 대시보드로 등록한다.
+# - docker-compose.yml 에서 monitoring/grafana_dashboard.json 을 해당 경로에 마운트한다.
+# =============================================================
+
+apiVersion: 1
+
+providers:
+  - name: robotops-dashboards
+    orgId: 1
+    folder: ""
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards

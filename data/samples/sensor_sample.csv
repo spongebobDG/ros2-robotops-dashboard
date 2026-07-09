@@ -1,0 +1,5 @@
+battery_level,temperature,humidity,co_ppm,motor_current,lidar_status
+85,32,45,12,8.5,ok
+18,41,55,230,12.0,ok
+8,72,60,450,27.0,timeout
+55,28,92,30,16.5,ok

@@ -1,0 +1,28 @@
+# =============================================================
+# RobotOps 프로젝트 의존성 목록
+# - 로컬 개발:  pip install -r requirements.txt
+# - Docker 빌드 시에도 동일한 파일을 사용한다.
+# =============================================================
+
+# --- 웹 API 서버 ---
+fastapi>=0.110
+uvicorn[standard]>=0.29        # [standard]에 websockets 포함 (WebSocket 지원)
+pydantic>=2.6                  # 요청/응답 스키마 검증
+python-dotenv>=1.0             # .env 파일 로딩 (비밀값 관리)
+
+# --- 데이터 처리 / 머신러닝 ---
+pandas>=2.2
+scikit-learn>=1.4              # TF-IDF + LogisticRegression 파이프라인
+joblib>=1.3                    # 학습된 파이프라인 저장/로드
+
+# --- MLOps ---
+mlflow>=2.12                   # 실험 추적 + 모델 레지스트리
+prometheus-client>=0.20        # /metrics 노출용
+
+# --- 외부 데이터 수집 (선택 기능) ---
+requests>=2.31                 # GitHub 이슈 수집 등 HTTP 호출
+
+# --- 테스트 / 코드 품질 ---
+pytest>=8.0
+httpx>=0.27                    # FastAPI TestClient가 내부적으로 사용
+ruff>=0.4                      # 문법/스타일 검사 (CI에서 사용)

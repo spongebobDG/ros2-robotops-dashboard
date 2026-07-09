@@ -1,0 +1,29 @@
+# --- 비밀값 (절대 커밋 금지) ---
+.env
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# --- MLflow 산출물 (로컬 실험 기록) ---
+mlruns/
+mlflow.db
+mlartifacts/
+
+# --- 학습된 모델 (재학습으로 재현 가능하므로 커밋하지 않음) ---
+models/*.joblib
+models/evaluation_report.txt
+
+# --- 전처리 산출물 (raw에서 재생성 가능) ---
+data/processed/*.csv
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

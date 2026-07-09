@@ -1,0 +1,18 @@
+# Docker 빌드 컨텍스트에서 제외할 파일들
+# (.venv 등 대용량 폴더가 포함되면 빌드가 매우 느려진다)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+mlruns/
+mlartifacts/
+mlflow.db
+models/
+data/raw/
+data/processed/
+.git/
+.github/
+.env
+*.md

@@ -1,0 +1,82 @@
+# =============================================================
+# RobotOps 전체 스택 실행 구성
+#
+# 실행:  docker compose up --build
+# 접속:
+#   관제 대시보드   http://localhost:8000
+#   Swagger 문서    http://localhost:8000/docs
+#   MLflow UI       http://localhost:5000
+#   Prometheus      http://localhost:9090
+#   Grafana         http://localhost:3000  (계정: .env의 GRAFANA_ADMIN_*)
+#
+# 비밀값은 .env 파일에서 주입한다 (.env.example 참고 — 하드코딩 금지)
+# =============================================================
+
+services:
+  # --- 1. 로봇 관제/장애 진단 API + 웹 대시보드 ---
+  robotops-api:
+    build: .
+    container_name: robotops-api
+    ports:
+      - "8000:8000"
+    environment:
+      # 컨테이너 안에서는 MLflow 서버 컨테이너를 바라본다
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      # 로컬에서 학습한 모델을 컨테이너에 공유 (재학습 후 재시작만 하면 반영)
+      - ./models:/app/models:ro
+    depends_on:
+      - mlflow
+    restart: unless-stopped
+
+  # --- 2. MLflow 실험 추적 + 모델 레지스트리 서버 ---
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.14.1
+    container_name: robotops-mlflow
+    ports:
+      - "5000:5000"
+    command: >
+      mlflow server
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000
+    volumes:
+      - mlflow-data:/mlflow
+    restart: unless-stopped
+
+  # --- 3. Prometheus (메트릭 수집) ---
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: robotops-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    restart: unless-stopped
+
+  # --- 4. Grafana (모니터링 대시보드) ---
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: robotops-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      # 관리자 계정은 .env 에서 읽는다 (기본값은 개발용)
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-changeme123}
+    volumes:
+      # 데이터소스/대시보드 자동 등록 (프로비저닝)
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana_dashboard.json:/var/lib/grafana/dashboards/robotops.json:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  mlflow-data:
+  prometheus-data:
+  grafana-data:

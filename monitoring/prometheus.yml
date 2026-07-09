@@ -1,0 +1,23 @@
+# =============================================================
+# Prometheus 설정 파일
+# - robotops-api 컨테이너의 /metrics 를 5초 주기로 수집한다.
+# - docker-compose.yml 에서 이 파일을 컨테이너에 마운트한다.
+# =============================================================
+
+global:
+  scrape_interval: 5s        # 수집 주기 (데모용으로 짧게 설정)
+  evaluation_interval: 15s
+
+scrape_configs:
+  # FastAPI 관제 서버 메트릭
+  - job_name: "robotops-api"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["robotops-api:8000"]   # docker compose 네트워크의 서비스명
+        labels:
+          service: robotops-api
+
+  # Prometheus 자기 자신 (수집기 상태 확인용)
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
