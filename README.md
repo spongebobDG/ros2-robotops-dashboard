@@ -9,6 +9,10 @@
 
 **핵심 메시지: 로봇 관제 시스템을 만들고, 그 안에 장애 진단 ML 모델과 MLOps 운영 구조를 붙였다.**
 
+> **검증 범위:** 로봇 상태와 학습 데이터는 합성·mock 데이터입니다. 이 저장소는 로봇 제어 실기기 프로젝트가 아니라 관제·진단·운영 자동화 구조를 로컬에서 재현하는 보조 프로젝트입니다.
+
+전체 지원 포트폴리오: [ROS 2 Robot Systems Software Portfolio](https://github.com/spongebobDG/robotics-software-portfolio)
+
 ---
 
 ## 1. 프로젝트 소개
@@ -21,15 +25,17 @@
 | MLOps | MLflow 실험 추적·모델 레지스트리, Prometheus/Grafana 모니터링, GitHub Actions CI/재학습 |
 | 특징 | 실제 로봇 없이 동작하는 mock ROS2 데이터 생성기 포함 — 로컬에서 전체 재현 가능 |
 
-## 2. 클로봇 로봇 응용 SW 직무와의 연결성
+## 2. 로봇 시스템 소프트웨어와의 연결성
 
-| 직무에서 요구하는 역량 | 이 프로젝트에서의 구현 |
+| 역량 | 이 프로젝트에서의 구현 |
 |---|---|
 | ROS2 기반 로봇 SW 이해 | ROS2 로그/토픽/TF/Nav2 도메인 데이터 모델링, rclpy 노드 구조의 mock publisher ([ros2_mock/](ros2_mock/robot_status_publisher.py)) |
 | 로봇 관제 시스템 개발 | FastAPI + WebSocket 실시간 관제 대시보드 (다중 로봇 상태 카드) |
 | 로봇 운용 데이터 처리 | 장애 로그 수집 → 전처리 → 분류 모델 → 조치 가이드 파이프라인 |
 | 운영/배포 역량 | Docker Compose 배포, Prometheus/Grafana 모니터링, CI/CD 자동화 |
 | 장애 대응 | 장애 유형별 1차 대응 runbook을 API 응답으로 제공 |
+
+이 프로젝트의 ROS2 상태는 mock이므로 실기기 연동 경험의 근거로 사용하지 않습니다. 실기기 ROS 2 통합과 안전 제어는 [TurtleBot Fleet Ops](https://github.com/spongebobDG/turtlebot-fleet-ops)에서 확인할 수 있습니다.
 
 ## 3. 전체 아키텍처
 
