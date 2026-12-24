@@ -1,4 +1,4 @@
-# 🤖 ROS2 기반 로봇 관제 대시보드 및 장애 진단 시스템
+# ROS 2 로봇 관제 대시보드 및 장애 진단
 
 > **부제**: FastAPI·WebSocket·Docker·MLflow를 활용한 로봇 운용 데이터 MLOps 파이프라인
 
@@ -7,11 +7,13 @@
 학습된 모델은 MLflow로 버전 관리되고, Prometheus/Grafana로 운영 지표를 모니터링하며,
 전체 스택이 `docker compose up` 한 번으로 실행됩니다.
 
-**핵심 메시지: 로봇 관제 시스템을 만들고, 그 안에 장애 진단 ML 모델과 MLOps 운영 구조를 붙였다.**
+![로봇 5대 상태와 장애 로그 진단 화면](docs/images/dashboard.png)
+
+실행 중인 화면입니다. 표시된 로봇 5대는 모의 데이터입니다.
 
 > **검증 범위:** 로봇 상태와 학습 데이터는 합성·mock 데이터입니다. 이 저장소는 로봇 제어 실기기 프로젝트가 아니라 관제·진단·운영 자동화 구조를 로컬에서 재현하는 보조 프로젝트입니다.
 
-전체 지원 포트폴리오: [ROS 2 Robot Systems Software Portfolio](https://github.com/spongebobDG/robotics-software-portfolio)
+전체 포트폴리오: [Robotics Software Portfolio](https://github.com/spongebobDG/robotics-software-portfolio)
 
 ---
 
@@ -25,7 +27,7 @@
 | MLOps | MLflow 실험 추적·모델 레지스트리, Prometheus/Grafana 모니터링, GitHub Actions CI/재학습 |
 | 특징 | 실제 로봇 없이 동작하는 mock ROS2 데이터 생성기 포함 — 로컬에서 전체 재현 가능 |
 
-## 2. 로봇 시스템 소프트웨어와의 연결성
+## 2. 구현 범위
 
 | 역량 | 이 프로젝트에서의 구현 |
 |---|---|
@@ -96,7 +98,7 @@ robotops-mlops-dashboard/
 ├── tests/                         # pytest (단위 + API 통합)
 ├── .github/workflows/             # CI + 재학습 자동화
 ├── Dockerfile / docker-compose.yml
-└── README.md / architecture.md / portfolio.md
+└── README.md / architecture.md / PROJECT_SUMMARY.md
 ```
 
 ## 6. 실행 방법 (로컬)
@@ -154,7 +156,7 @@ uvicorn serving.main:app --reload
 {
   "error_type": "NAVIGATION_ERROR",
   "risk_level": "DANGER",
-  "confidence": 0.97,
+  "confidence": 0.54,
   "recommendation": "① 로봇을 원격 정지 후 현재 위치 확인 ② 목표 지점 주변 장애물 확인 ...",
   "model_source": "ml_pipeline"
 }

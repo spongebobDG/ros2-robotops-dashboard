@@ -3,7 +3,8 @@ line-length = 100
 target-version = "py311"
 
 [lint]
-# 기본 규칙(E4/E7/E9/F) 사용
+# ruff 버전이 바뀌어도 같은 규칙으로 검사하도록 명시한다
+select = ["E4", "E7", "E9", "F"]
 
 [lint.per-file-ignores]
 # 테스트/학습 스크립트는 sys.path 설정 후 프로젝트 모듈을 import하므로
